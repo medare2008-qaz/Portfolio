@@ -126,11 +126,14 @@
     /* 카드 호버 - 이미지 확대 */
     .work-card .thumb { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
     .work-card:hover .thumb { transform: scale(1.06); }
-    .project-cover { position: relative; display: flex; aspect-ratio: 4 / 3; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); }
-    .project-cover-image { display: block; width: 100%; height: 100%; padding: 1rem; object-fit: contain; }
+    .project-cover { position: relative; display: flex; aspect-ratio: 4 / 3; align-items: center; justify-content: center; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); }
+    .project-cover-image { position: relative; z-index: 1; display: block; width: 100%; height: 100%; padding: 1rem; object-fit: contain; }
+    .first-snow-glow { position: relative; isolation: isolate; }
+    .project-cover.first-snow-glow .project-cover-image { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0,0,0,.92) 82%, rgba(0,0,0,.68) 88%, rgba(0,0,0,.32) 94%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0,0,0,.92) 82%, rgba(0,0,0,.68) 88%, rgba(0,0,0,.32) 94%, transparent 100%); }
+    .first-snow-glow::after { content: ''; position: absolute; z-index: 2; left: 8%; right: 8%; bottom: -4%; height: 42%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,238,1) 0%, rgba(239,255,157,.92) 18%, rgba(222,255,105,.72) 38%, rgba(212,255,58,.38) 62%, transparent 86%); filter: blur(42px); mix-blend-mode: screen; opacity: 1; pointer-events: none; }
     .project-cover::before { content: ''; position: absolute; inset: 1rem; border: 1px solid rgba(255,255,255,.08); border-radius: .65rem; pointer-events: none; }
     .project-cover .asset-note { color: rgba(255,255,255,.42); font: 500 .7rem 'Space Grotesk', sans-serif; letter-spacing: .18em; text-align: center; text-transform: uppercase; }
-    .project-cover .cover-index { position: absolute; right: 1.5rem; bottom: 1.5rem; padding: .4rem .55rem; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(10,10,10,.74); color: rgba(255,255,255,.76); font: 500 .65rem 'Space Grotesk', sans-serif; letter-spacing: .12em; backdrop-filter: blur(8px); }
+    .project-cover .cover-index { position: absolute; z-index: 3; right: 1.5rem; bottom: 1.5rem; padding: .4rem .55rem; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; background: rgba(10,10,10,.74); color: rgba(255,255,255,.76); font: 500 .65rem 'Space Grotesk', sans-serif; letter-spacing: .12em; backdrop-filter: blur(8px); }
     .project-link:focus-visible { outline: 2px solid #D4FF3A; outline-offset: 6px; border-radius: 1rem; }
     .project-link:hover .project-cover { border-color: rgba(212,255,58,.38); }
     .project-link:hover .asset-note { color: rgba(212,255,58,.8); }
@@ -277,7 +280,7 @@
       <div id="workGrid" class="grid sm:grid-cols-2 gap-x-8 gap-y-14 lg:gap-y-20">
         <article class="reveal work-card" data-categories="product">
           <a class="project-link group block" href="project.html?project=first-snow">
-            <div class="project-cover"><img class="project-cover-image" src="assets/projects/first-snow/main.jpg" alt="First Snow 자동 제설제 살포 장치 렌더링" loading="lazy" /><span class="cover-index">01 / PRODUCT</span></div>
+            <div class="project-cover first-snow-glow"><img class="project-cover-image" src="assets/projects/first-snow/main.jpg" alt="First Snow 자동 제설제 살포 장치 렌더링" loading="lazy" /><span class="cover-index">01 / PRODUCT</span></div>
             <div class="mt-6 flex items-start justify-between gap-4"><div><p class="font-display text-xs tracking-[0.2em] uppercase text-accent mb-2">Product Design</p><h3 class="text-xl md:text-2xl font-bold group-hover:text-accent transition">First Snow</h3><p class="mt-2 text-white/55 text-sm leading-relaxed">자동 제설제 살포 장치 디자인</p></div><span class="mt-4 text-white/40 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition text-2xl">↗</span></div>
           </a>
         </article>

@@ -31,6 +31,9 @@
     .gallery-item:first-child { grid-column: span 12; }
     .gallery-item button { display: block; width: 100%; padding: 0; border: 0; background: none; }
     .gallery-item img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .gallery-item.first-snow-glow { position: relative; isolation: isolate; }
+    .gallery-item.first-snow-glow img { position: relative; z-index: 1; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0,0,0,.92) 82%, rgba(0,0,0,.68) 88%, rgba(0,0,0,.32) 94%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 76%, rgba(0,0,0,.92) 82%, rgba(0,0,0,.68) 88%, rgba(0,0,0,.32) 94%, transparent 100%); }
+    .gallery-item.first-snow-glow::after { content: ''; position: absolute; z-index: 2; left: 8%; right: 8%; bottom: -4%; height: 42%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,238,1) 0%, rgba(239,255,157,.88) 18%, rgba(222,255,105,.68) 38%, rgba(212,255,58,.34) 62%, transparent 86%); filter: blur(46px); mix-blend-mode: screen; opacity: 1; pointer-events: none; }
     .gallery-item button:hover img { transform: scale(1.015); }
     .layout-product-study .gallery-item:first-child { grid-column: span 8; }
     .layout-product-study .gallery-item:nth-child(2) { grid-column: span 4; align-self: end; }
@@ -111,7 +114,7 @@
       const previous = projects[(projectIndex + projects.length - 1) % projects.length];
       const next = projects[(projectIndex + 1) % projects.length];
       const gallery = project.images.length
-        ? `<div class="project-gallery layout-${project.layout}">${project.images.map((image, index) => `<figure class="gallery-item"><button type="button" data-zoom="${index}" aria-label="${project.title} 이미지 확대"><img src="${image.src}" alt="${image.alt}" loading="lazy" /></button></figure>`).join('')}</div>`
+        ? `<div class="project-gallery layout-${project.layout}">${project.images.map((image, index) => `<figure class="gallery-item${project.id === 'first-snow' && index === 0 ? ' first-snow-glow' : ''}"><button type="button" data-zoom="${index}" aria-label="${project.title} 이미지 확대"><img src="${image.src}" alt="${image.alt}" loading="lazy" /></button></figure>`).join('')}</div>`
         : '<div class="asset-empty"><span class="asset-label">PROJECT IMAGES NEEDED</span><p>이 프로젝트의 실제 작품 이미지가 아직 폴더에 없습니다.<br />이미지를 제공해 주시면 성격에 맞는 갤러리 구성과 확대 기능으로 보여드릴게요.</p></div>';
       const featureSection = project.features?.length
         ? `<section class="grid gap-8 border-b detail-rule py-8 md:grid-cols-[1fr_2fr] md:gap-16 md:py-10" aria-label="주요 디자인 특징"><p class="detail-eyebrow">DESIGN FEATURES</p><ul class="grid gap-3 text-white/72 sm:grid-cols-2">${project.features.map((feature) => `<li class="border-l border-accent/60 pl-4 leading-relaxed">${feature}</li>`).join('')}</ul></section>`
